@@ -92,45 +92,55 @@ function renderInitiatives(initiatives = {}) {
   const hocsWithMemberships = hocs.filter((hoc) => (hoc.newAnnualMembers || 0) + (hoc.newLifetimeMembers || 0) > 0);
 
   summaryTarget.innerHTML = `
-    <span>
+    <span class="hoc-included-count">
       <strong>${formatInteger(hocs.length)}</strong>
-      <span>HOCs Included</span>
-    </span>
-    <span>
-      <strong>${formatInteger(totalAnnual)}</strong>
-      <span>New Annual Members</span>
-    </span>
-    <span>
-      <strong>${formatInteger(totalLifetime)}</strong>
-      <span>New Lifetime Members</span>
-    </span>
-    <span>
-      <strong>${formatInteger(totalMembers)}</strong>
-      <span>Total New Members</span>
+      <span>Completed conferences included</span>
     </span>
   `;
 
-  listTarget.innerHTML = hocsWithMemberships.map((hoc) => `
-    <article class="hoc-card">
-      <div class="hoc-detail">
-        <span class="hoc-date">${escapeHtml(hoc.date)}</span>
-        <div>
-          <h3>${escapeHtml(hoc.region)}</h3>
-          <p>${escapeHtml(hoc.location)}</p>
-        </div>
-      </div>
-      <div class="hoc-metrics">
-        <span>
-          <strong>${formatInteger(hoc.newAnnualMembers)}</strong>
-          <span>Annual</span>
-        </span>
-        <span>
-          <strong>${formatInteger(hoc.newLifetimeMembers)}</strong>
-          <span>Lifetime</span>
-        </span>
-      </div>
-    </article>
-  `).join("");
+  const chronologicalHocs = [...hocsWithMemberships].sort((left, right) => {
+    const toDate = (value) => {
+      const [month, day, year] = value.date.split("/").map(Number);
+      return new Date(year, month - 1, day).getTime();
+    };
+    return toDate(left) - toDate(right);
+  });
+
+  listTarget.innerHTML = `
+    <div class="hoc-grid">
+      <table class="hoc-table" aria-label="Membership results by Hotel Owner Conference">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Conference</th>
+            <th scope="col" class="hoc-number">Annual</th>
+            <th scope="col" class="hoc-number">Lifetime</th>
+            <th scope="col" class="hoc-number">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${chronologicalHocs.map((hoc) => {
+            const [month, day, year] = hoc.date.split("/").map(Number);
+            const date = new Date(year, month - 1, day);
+            const dateLabel = `${date.toLocaleString("en-US", { month: "short" })} ${day}, ${year}`;
+            const hocTotal = (hoc.newAnnualMembers || 0) + (hoc.newLifetimeMembers || 0);
+            return `
+              <tr>
+                <td class="hoc-date-cell">${escapeHtml(dateLabel)}</td>
+                <th scope="row" class="hoc-name-cell">
+                  <span>${escapeHtml(hoc.region)}</span>
+                  <small>${escapeHtml(hoc.location)}</small>
+                </th>
+                <td class="hoc-number">${formatInteger(hoc.newAnnualMembers)}</td>
+                <td class="hoc-number">${formatInteger(hoc.newLifetimeMembers)}</td>
+                <td class="hoc-number hoc-total-cell">${formatInteger(hocTotal)}</td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
 
   totalTarget.innerHTML = `
     <span>Cumulative HOC Membership Impact</span>
@@ -144,7 +154,7 @@ function renderInitiatives(initiatives = {}) {
     { label: "Revenue Generated", value: formatCurrency(wwyb.revenueGenerated), featured: true },
     { label: "New Memberships", value: formatInteger(wwyb.newMemberships), featured: true },
     { label: "Unique Replies", value: formatInteger(wwyb.uniqueReplies) },
-    { label: "Business Development Leads", value: formatInteger(wwyb.businessDevelopmentLeads) },
+    { label: "Emails Sent", value: formatInteger(wwyb.emailsSent) },
     { label: "Percentage of Completion", value: formatPercent(wwyb.completionPercent) },
     { label: "Bounce Rate", value: formatPercent(wwyb.bounceRate) },
   ];
@@ -197,10 +207,10 @@ function renderBriefing(data) {
         <span>Campaign Conversion</span>
         <strong>${formatInteger(coldEmailCampaign.newMemberships || 0)}</strong>
       </div>
-      <p>The Cold Email Campaign is beginning to turn non-member outreach into paid memberships and new Business Development follow-up.</p>
+      <p>The Cold Email Campaign is beginning to turn non-member outreach into paid memberships as the email effort expands.</p>
       <div class="briefing-insight-meta">
         <span><strong>${formatCurrency(coldEmailCampaign.revenueGenerated || 0)}</strong> revenue generated</span>
-        <span>${formatInteger(coldEmailCampaign.businessDevelopmentLeads || 0)} Business Development leads</span>
+        <span>${formatInteger(coldEmailCampaign.emailsSent || 0)} emails sent</span>
       </div>
     </section>
   `;
