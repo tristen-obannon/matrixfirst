@@ -575,6 +575,32 @@ h2 {
   margin-bottom: 12px;
 }
 
+.hoc-summary {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.hoc-included-count {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.hoc-included-count strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.hoc-included-count > span {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
 .initiative-summary > span {
   min-width: 0;
   padding: 11px 12px;
@@ -684,95 +710,98 @@ h2 {
 }
 
 .hoc-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 8px;
-}
-
-.hoc-card {
-  min-height: 0;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-sm);
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.07)),
-    rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: rgba(0, 34, 66, 0.18);
 }
 
-.hoc-detail {
+.hoc-table {
+  width: 100%;
   min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 11px;
+  table-layout: fixed;
+  color: #fff;
 }
 
-.hoc-date {
-  display: inline-flex;
-  flex: 0 0 auto;
-  width: 80px;
-  justify-content: center;
-  padding: 5px 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+.hoc-table th:nth-child(1) { width: 16%; }
+.hoc-table th:nth-child(2) { width: 42%; }
+.hoc-table th:nth-child(3) { width: 14%; }
+.hoc-table th:nth-child(4) { width: 15%; }
+.hoc-table th:nth-child(5) { width: 13%; }
+
+.hoc-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.hoc-table thead th {
+  padding: 10px 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  background: #073763;
   color: var(--aahoa-sky);
   font-size: 0.68rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
 }
 
-.hoc-card h3 {
-  margin: 0;
-  color: #fff;
-  font-size: 0.92rem;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+.hoc-table td,
+.hoc-table tbody th {
+  padding: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+  text-align: left;
+  vertical-align: middle;
 }
 
-.hoc-card p {
-  margin: 3px 0 0;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.78rem;
+.hoc-table tbody th {
+  background: transparent;
 }
 
-.hoc-metrics {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+.hoc-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.045);
 }
 
-.hoc-metrics > span {
-  min-width: 62px;
-  padding: 7px 8px;
-  border-radius: 12px;
+.hoc-table tbody tr:hover {
   background: rgba(255, 255, 255, 0.1);
 }
 
-.hoc-metrics strong,
-.hoc-metrics span span {
+.hoc-table .hoc-date-cell {
+  color: var(--aahoa-sky);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hoc-table .hoc-name-cell {
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+
+.hoc-table .hoc-name-cell span,
+.hoc-table .hoc-name-cell small {
   display: block;
 }
 
-.hoc-metrics strong {
-  color: #fff;
-  font-size: 1.05rem;
-  line-height: 1;
-  letter-spacing: -0.04em;
+.hoc-table .hoc-name-cell small {
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.72rem;
+  font-weight: 500;
 }
 
-.hoc-metrics span span {
-  margin-top: 3px;
-  color: rgba(255, 255, 255, 0.66);
-  font-size: 0.62rem;
+.hoc-table .hoc-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hoc-table .hoc-total-cell {
+  color: #fff;
   font-weight: 900;
-  letter-spacing: 0.05em;
-  line-height: 1.2;
-  text-transform: uppercase;
 }
 
 .initiative-total {
@@ -1271,10 +1300,6 @@ tbody tr:last-child td {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hoc-grid {
-    grid-template-columns: 1fr;
-  }
-
   .campaign-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1408,11 +1433,6 @@ tbody tr:last-child td {
 
   .campaign-stat.is-featured {
     grid-column: auto;
-  }
-
-  .hoc-card {
-    align-items: flex-start;
-    flex-direction: column;
   }
 
   .initiative-total {
